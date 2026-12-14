@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-235002-8B3F-PrimeReciprocalsOutsideTheValuationWindowAreBounded",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "353d22c2fea49d20d9daf8b4e93eb6e56d6a119a38f93c433a1e4184463c61b0",
+      "source": {
+        "revision": "f94d440c79640e8464f6194b152a998bb3ed972f",
+        "path": "README.md",
+        "sha256": "ca17884d0e087df13c88c23e9aec15810abda513de03c19c42532c40e1e13f14",
+        "authors": [
+          "Paul Erdős",
+          "Ronald Graham",
+          "Imre Ruzsa",
+          "Ernst Straus"
+        ],
+        "locator": "Printed p. 90, opening paragraph. Definition of the primed reciprocal sum and the sentence beginning “It seems possible”.",
+        "prior_credit": "The four authors report first and second moment limits for the same weighted sum on printed page 90, building on Theorems 2 and 3."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $B_n=\\binom{2n}{n}$ be the central binomial coefficient. For a positive real $\\varepsilon$, put $I_{n,\\varepsilon}=\\left(n^{1/2-\\varepsilon},n^{1/2+\\varepsilon}\\right)$. Is there a constant $C_\\varepsilon>0$ such that for every positive integer $n$,\n\n$$\n\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\p^{v_p(B_n)}\\notin I_{n,\\varepsilon}}}\\frac{1}{p}<C_\\varepsilon\n$$\n\nwhere $v_p(B_n)$ is the exact exponent of $p$ in $B_n$?",
+          "title": "Uniform prime reciprocal bound outside the central binomial valuation interval",
+          "value": "This tests uniform concentration of exact prime powers using reciprocal weights. It distinguishes the contribution of primes with atypically small or large exact powers at each index."
+        },
+        "zh": {
+          "statement": "记中心二项式系数为 $B_n=\\binom{2n}{n}$。 对正实数 $\\varepsilon$，令 $I_{n,\\varepsilon}=\\left(n^{1/2-\\varepsilon},n^{1/2+\\varepsilon}\\right)$。是否存在常数 $C_\\varepsilon>0$，使每个正整数 $n$ 都满足\n\n$$\n\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\p^{v_p(B_n)}\\notin I_{n,\\varepsilon}}}\\frac{1}{p}<C_\\varepsilon\n$$，\n\n其中 $v_p(B_n)$ 是 $p$ 在 $B_n$ 中的准确指数？",
+          "title": "中心二项式系数的素数幂落在估值区间外时的倒数和上界",
+          "value": "该题用素数倒数为权重，检验准确素数幂的一致集中性。对每个指标，它刻画准确幂异常偏小或偏大的素数所占的权重。"
+        }
+      }
+    }
+  }
 }
