@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $B_n=\\binom{2n}{n}$ be the central binomial coefficient.",
+      "id": "central-binomial-coefficient",
+      "lean_fragment": "let exponent := (Nat.centralBinom n).factorization p\n          let q : ℝ := ((p ^ exponent : ℕ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a constant $C_\\varepsilon>0$ such that for every positive integer $n$,",
+      "id": "uniform-quantifiers",
+      "lean_fragment": "exact ∀ ε : ℝ, 0 < ε →\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p\\le n,\\ p\\ \\mathrm{prime}",
+      "id": "prime-index",
+      "lean_fragment": "Finset.sum ((Finset.range (n + 1)).filter\n        (fun p : ℕ =>\n          let exponent := (Nat.centralBinom n).factorization p\n          let q : ℝ := ((p ^ exponent : ℕ) : ℝ)\n          p.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interval is open, so either endpoint counts as outside.",
+      "id": "open-window",
+      "lean_fragment": "p.Prime ∧ ¬\n            (Real.rpow (n : ℝ) ((1 : ℝ) / 2 - ε) < q ∧\n              q < Real.rpow (n : ℝ) ((1 : ℝ) / 2 + ε))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nondividing prime the exponent is zero and the tested prime power is one.",
+      "id": "zero-exponent",
+      "lean_fragment": "let exponent := (Nat.centralBinom n).factorization p\n          let q : ℝ := ((p ^ exponent : ℕ) : ℝ)\n          p.Prime ∧ ¬",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\p^{v_p(B_n)}\\notin I_{n,\\varepsilon}}}\\frac{1}{p}<C_\\varepsilon",
+      "id": "reciprocal-bound",
+      "lean_fragment": "(fun p : ℕ => (1 : ℝ) / (p : ℝ)) < C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5e9481834f0a228da86d4cb6635ae7d0c8e076d0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies a uniform strict bound for each positive real window parameter, with endpoint equality counted as outside and exact exponents allowed to be zero.",
+      "credit": "Paul Erdős, Ronald Graham, Imre Ruzsa and Ernst Straus pose the question in the first paragraph of printed page 90 of their 1975 Mathematics of Computation paper. They report two moment limits for the same weighted sum there.",
+      "motivation": "Measure how much reciprocal prime weight can occur outside the typical window for exact prime powers in the central binomial coefficient, uniformly over the index.",
+      "statement": "Let $B_n=\\binom{2n}{n}$ be the central binomial coefficient. For a positive real $\\varepsilon$, put $I_{n,\\varepsilon}=\\left(n^{1/2-\\varepsilon},n^{1/2+\\varepsilon}\\right)$. Is there a constant $C_\\varepsilon>0$ such that for every positive integer $n$,\n\n$$\n\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\p^{v_p(B_n)}\\notin I_{n,\\varepsilon}}}\\frac{1}{p}<C_\\varepsilon\n$$\n\nwhere $v_p(B_n)$ is the exact exponent of $p$ in $B_n$?",
+      "title": "Uniform prime reciprocal bound outside the central binomial valuation interval"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个正实参数规定严格的一致上界，保留开区间端点和准确指数为零的情形。",
+      "credit": "Paul Erdős、Ronald Graham、Imre Ruzsa 和 Ernst Straus 在 1975 年论文印本第 90 页首段提出此问，并报告同一加权和的一、二阶矩极限。",
+      "motivation": "对中心二项式系数的准确素数幂按素数倒数计权，询问对每个指标落在典型区间外的总权重能否一致控制。",
+      "statement": "记中心二项式系数为 $B_n=\\binom{2n}{n}$。 对正实数 $\\varepsilon$，令 $I_{n,\\varepsilon}=\\left(n^{1/2-\\varepsilon},n^{1/2+\\varepsilon}\\right)$。是否存在常数 $C_\\varepsilon>0$，使每个正整数 $n$ 都满足\n\n$$\n\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\p^{v_p(B_n)}\\notin I_{n,\\varepsilon}}}\\frac{1}{p}<C_\\varepsilon\n$$，\n\n其中 $v_p(B_n)$ 是 $p$ 在 $B_n$ 中的准确指数？",
+      "title": "中心二项式系数的素数幂落在估值区间外时的倒数和上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-235002-8B3F-PrimeReciprocalsOutsideTheValuationWindowAreBounded",
+  "review_scope": {
+    "boundary_cases": "n=1 给出空和。n>1 且 ε=1/2 时 1 是下端点。两端点均计入窗外，ε>1/2 时零指数的准确幂 1 在窗口内。",
+    "correspondence": {
+      "conclusion": "对每个 ε>0，存在同一个 C_ε>0 严格控制全部正整数 n 的窗口外素数倒数和。",
+      "correspondence": "第 90 页定义中的四个决定因素，即 p≤n、素性、准确幂和开区间外，逐项对应冻结 Lean 第 8–14 行。倒数和及严格比较对应第 15 行。",
+      "definitions": "B_n 是中心二项式系数，p^α∥B_n 表示准确指数。冻结的 q 是该自然数幂转成实数，窗口端点用实数幂。",
+      "hypotheses": "ε 是正实数，n 是正整数，p 是满足 p≤n 的素数。C_ε 为实数并对这一 ε 下的全部 n 通用。",
+      "reviewer": "site-review-xfVD6T58vEjQY6NOMa4T2e3IWU7EAh0LF12j4FtqmFY",
+      "scope": "只评 1108-038 的窗口外倒数和。第 83 页、式（7）、Er79 第 1 题、#377 目录与固定 377.lean 用于辨别来源范围。",
+      "source_statement": "EGRS75 印本第 90 页首段写 “It seems possible that for every ε > 0, f_ε(n) < c(ε).” 此句使用紧邻定义的带撇号倒数和。"
+    },
+    "dependencies": "对冻结 Target.lean 静态核对 Mathlib 定义和类型，核对原始目标 SHA-256。用固定 KaTeX 0.19.1 检查保存字段的 HTML 和 MathML。",
+    "domains": "n、p 和准确指数属于自然数，先计算自然数幂，再在实数中比较。ε、C、区间端点和倒数权重属于实数。",
+    "nonvacuity": "n=2、ε=1/2 时 p=2 在允许范围内且 q=2 恰为上端点，和为 1/2。对正 n 的要求不能使结论自动成立。",
+    "preparer": "site-publication-5e9481834f0a228da86d4cb6635ae7d0c8e076d0",
+    "reviewer": "site-review-xfVD6T58vEjQY6NOMa4T2e3IWU7EAh0LF12j4FtqmFY",
+    "source_sha256": "29cff303bcdb1a8a8f014770ed555ccd57e2bdca22088bc51e7c6a1b712fe07d",
+    "target_digest": "353d22c2fea49d20d9daf8b4e93eb6e56d6a119a38f93c433a1e4184463c61b0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald Graham",
+      "Imre Ruzsa",
+      "Ernst Straus"
+    ],
+    "locator": "Printed p. 90, opening paragraph. Definition of the primed reciprocal sum and the sentence beginning “It seems possible”.",
+    "path": "README.md",
+    "prior_credit": "The four authors report first and second moment limits for the same weighted sum on printed page 90, building on Theorems 2 and 3.",
+    "revision": "5e9481834f0a228da86d4cb6635ae7d0c8e076d0",
+    "sha256": "29cff303bcdb1a8a8f014770ed555ccd57e2bdca22088bc51e7c6a1b712fe07d"
+  },
+  "source_digest": "29cff303bcdb1a8a8f014770ed555ccd57e2bdca22088bc51e7c6a1b712fe07d",
+  "sources": {
+    "README.md": {
+      "sha256": "29cff303bcdb1a8a8f014770ed555ccd57e2bdca22088bc51e7c6a1b712fe07d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  exact ∀ ε : ℝ, 0 < ε →\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 0 < n →\n      Finset.sum ((Finset.range (n + 1)).filter\n        (fun p : ℕ =>\n          let exponent := (Nat.centralBinom n).factorization p\n          let q : ℝ := ((p ^ exponent : ℕ) : ℝ)\n          p.Prime ∧ ¬\n            (Real.rpow (n : ℝ) ((1 : ℝ) / 2 - ε) < q ∧\n              q < Real.rpow (n : ℝ) ((1 : ℝ) / 2 + ε))))\n        (fun p : ℕ => (1 : ℝ) / (p : ℝ)) < C\n)\n",
+    "state": "preparing",
+    "target_digest": "353d22c2fea49d20d9daf8b4e93eb6e56d6a119a38f93c433a1e4184463c61b0"
+  },
+  "target_id": "proposition"
+}
