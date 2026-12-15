@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "353d22c2fea49d20d9daf8b4e93eb6e56d6a119a38f93c433a1e4184463c61b0",
-      "source": {
-        "revision": "5e9481834f0a228da86d4cb6635ae7d0c8e076d0",
-        "path": "README.md",
-        "sha256": "29cff303bcdb1a8a8f014770ed555ccd57e2bdca22088bc51e7c6a1b712fe07d",
-        "authors": [
-          "Paul Erdős",
-          "Ronald Graham",
-          "Imre Ruzsa",
-          "Ernst Straus"
-        ],
-        "locator": "Printed p. 90, opening paragraph. Definition of the primed reciprocal sum and the sentence beginning “It seems possible”.",
-        "prior_credit": "The four authors report first and second moment limits for the same weighted sum on printed page 90, building on Theorems 2 and 3."
-      },
       "reading": {
         "en": {
           "statement": "Let $B_n=\\binom{2n}{n}$ be the central binomial coefficient. For a positive real $\\varepsilon$, put $I_{n,\\varepsilon}=\\left(n^{1/2-\\varepsilon},n^{1/2+\\varepsilon}\\right)$. Is there a constant $C_\\varepsilon>0$ such that for every positive integer $n$,\n\n$$\n\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\p^{v_p(B_n)}\\notin I_{n,\\varepsilon}}}\\frac{1}{p}<C_\\varepsilon\n$$\n\nwhere $v_p(B_n)$ is the exact exponent of $p$ in $B_n$?",
@@ -38,7 +23,46 @@
           "title": "中心二项式系数的素数幂落在估值区间外时的倒数和上界",
           "value": "该题用素数倒数为权重，检验准确素数幂的一致集中性。对每个指标，它刻画准确幂异常偏小或偏大的素数所占的权重。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1 给出空和。n>1 且 ε=1/2 时 1 是下端点。两端点均计入窗外，ε>1/2 时零指数的准确幂 1 在窗口内。",
+        "correspondence": {
+          "conclusion": "对每个 ε>0，存在同一个 C_ε>0 严格控制全部正整数 n 的窗口外素数倒数和。",
+          "correspondence": "第 90 页定义中的四个决定因素，即 p≤n、素性、准确幂和开区间外，逐项对应冻结 Lean 第 8–14 行。倒数和及严格比较对应第 15 行。",
+          "definitions": "B_n 是中心二项式系数，p^α∥B_n 表示准确指数。冻结的 q 是该自然数幂转成实数，窗口端点用实数幂。",
+          "hypotheses": "ε 是正实数，n 是正整数，p 是满足 p≤n 的素数。C_ε 为实数并对这一 ε 下的全部 n 通用。",
+          "reviewer": "site-review-xfVD6T58vEjQY6NOMa4T2e3IWU7EAh0LF12j4FtqmFY",
+          "scope": "只评 1108-038 的窗口外倒数和。第 83 页、式（7）、Er79 第 1 题、#377 目录与固定 377.lean 用于辨别来源范围。",
+          "source_statement": "EGRS75 印本第 90 页首段写 “It seems possible that for every ε > 0, f_ε(n) < c(ε).” 此句使用紧邻定义的带撇号倒数和。"
+        },
+        "dependencies": "对冻结 Target.lean 静态核对 Mathlib 定义和类型，核对原始目标 SHA-256。用固定 KaTeX 0.19.1 检查保存字段的 HTML 和 MathML。",
+        "domains": "n、p 和准确指数属于自然数，先计算自然数幂，再在实数中比较。ε、C、区间端点和倒数权重属于实数。",
+        "evidence": {
+          "audit_sha256": "ad8192bef37fd50a65d247f4c917339cbc0b999676fb2cad4b5c48c9f4d4c82b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d884ee54c7a66927a5fbd67b49354ef149baeeaf7d9ce7fcc38c686d441bf4b"
+        },
+        "nonvacuity": "n=2、ε=1/2 时 p=2 在允许范围内且 q=2 恰为上端点，和为 1/2。对正 n 的要求不能使结论自动成立。",
+        "preparer": "site-publication-5e9481834f0a228da86d4cb6635ae7d0c8e076d0",
+        "reviewer": "site-review-xfVD6T58vEjQY6NOMa4T2e3IWU7EAh0LF12j4FtqmFY",
+        "source_sha256": "29cff303bcdb1a8a8f014770ed555ccd57e2bdca22088bc51e7c6a1b712fe07d",
+        "target_digest": "353d22c2fea49d20d9daf8b4e93eb6e56d6a119a38f93c433a1e4184463c61b0"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald Graham",
+          "Imre Ruzsa",
+          "Ernst Straus"
+        ],
+        "locator": "Printed p. 90, opening paragraph. Definition of the primed reciprocal sum and the sentence beginning “It seems possible”.",
+        "path": "README.md",
+        "prior_credit": "The four authors report first and second moment limits for the same weighted sum on printed page 90, building on Theorems 2 and 3.",
+        "revision": "5e9481834f0a228da86d4cb6635ae7d0c8e076d0",
+        "sha256": "29cff303bcdb1a8a8f014770ed555ccd57e2bdca22088bc51e7c6a1b712fe07d"
+      },
+      "state": "ready",
+      "target_digest": "353d22c2fea49d20d9daf8b4e93eb6e56d6a119a38f93c433a1e4184463c61b0"
     }
   }
 }
